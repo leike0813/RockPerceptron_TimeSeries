@@ -1,0 +1,40 @@
+BASE:
+- '../environment._local.yaml'
+- '../scheduler/ReduceLROnPlateauWithWarmup.yaml'
+- '../optimizer/AdamW.yaml'
+- './MaskGen_Train_Data.yaml'
+CONFIG_OUTPUT_PATH: configs/mask_generator
+MODEL:
+  TOKENIZER:
+    TYPE: TS2Vec
+    HIDDEN_DIM: 128
+    DEPTH: 10
+    SPEC_NAME: D512_H128_L10
+  MASK_GENERATOR:
+    TYPE: Transformer
+    NUM_HEADS: 8
+    NUM_LAYERS: 4
+    MLP_RATIO: 4.0
+    POSITIONAL_ENCODING: Time2Vec
+    SPEC_NAME: D512_H8_L4
+  DATA_DIM: 4
+  DIM: 512
+TRAIN_MASK_GENERATOR:
+  TOKENIZER_CKPT_PATH: /mnt/Databases/mlflow/d6401f3a337f411d8f5460631e5fb024/artifacts/model/checkpoints/last/last.ckpt
+  EXPERIMENT_NAME: RP_Mask_Generator
+  BATCH_SIZE: 6
+  USE_BATCHSIZE_FINDER: false
+  OPTIMIZER:
+    BASE_LR: 0.00005
+  TRAINER:
+    accelerator: gpu
+    max_epochs: 300
+    min_epochs: 100
+    overfit_batches: 0
+    precision: 16-mixed
+    strategy: auto
+  USE_CUSTOM_CHECKPOINTING: True
+  USE_EARLYSTOPPING: True
+  EARLYSTOPPING_PATIENCE: 20
+  CHECKPOINT_SAVELAST: True
+  CHECKPOINT_TOPK: 1

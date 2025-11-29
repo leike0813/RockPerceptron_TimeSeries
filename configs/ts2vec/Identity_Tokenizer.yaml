@@ -1,0 +1,5 @@
+BASE:
+- ''
+MODEL:
+  TOKENIZER:
+    TYPE: Identity

@@ -1,0 +1,63 @@
+TRAIN:
+  LR_SCHEDULER:
+    FREQUENCY: 1
+    INTERVAL: epoch
+    MONITOR: valid/epoch/loss
+    MONITOR_MODE: min
+    NAME: ReduceLROnPlateauWithWarmup
+    REDUCEONPLATEAU:
+      cooldown: 0
+      eps: 1.0e-08
+      min_lr: 5.0e-06
+      patience: 10
+      reduce_factor: 0.2
+      threshold: 0.0001
+      threshold_mode: rel
+    WARMUP:
+      END_FACTOR: 1.0
+      START_FACTOR: 0.2
+      WARMUP_EPOCHS: 20
+  MONITOR: valid/epoch/loss
+  MONITOR_MODE: min
+TRAIN_TS2VEC:
+  LR_SCHEDULER:
+    FREQUENCY: 1
+    INTERVAL: epoch
+    MONITOR: valid/epoch/loss
+    MONITOR_MODE: min
+    NAME: ReduceLROnPlateauWithWarmup
+    REDUCEONPLATEAU:
+      cooldown: 0
+      eps: 1.0e-08
+      min_lr: 5.0e-06
+      patience: 5
+      reduce_factor: 0.2
+      threshold: 0.0001
+      threshold_mode: rel
+    WARMUP:
+      END_FACTOR: 1.0
+      START_FACTOR: 0.3333333333333333
+      WARMUP_EPOCHS: 5
+  MONITOR: valid/epoch/loss
+  MONITOR_MODE: min
+TRAIN_MASK_GENERATOR:
+  LR_SCHEDULER:
+    FREQUENCY: 1
+    INTERVAL: epoch
+    MONITOR: valid/epoch/loss
+    MONITOR_MODE: min
+    NAME: ReduceLROnPlateauWithWarmup
+    REDUCEONPLATEAU:
+      cooldown: 0
+      eps: 1.0e-08
+      min_lr: 5.0e-06
+      patience: 10
+      reduce_factor: 0.2
+      threshold: 0.0001
+      threshold_mode: rel
+    WARMUP:
+      END_FACTOR: 1.0
+      START_FACTOR: 0.3333333333333333
+      WARMUP_EPOCHS: 5
+  MONITOR: valid/epoch/loss
+  MONITOR_MODE: min

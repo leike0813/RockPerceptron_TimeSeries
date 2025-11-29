@@ -1,0 +1,6 @@
+BASE:
+- ''
+MODEL:
+  TOKENIZER:
+    TYPE: MLP
+    HIDDEN_DIM: 1024
