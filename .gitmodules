@@ -1,0 +1,6 @@
+[submodule "pytorch_framework"]
+	path = pytorch_framework
+	url = https://github.com/leike0813/pytorch_framework.git
+[submodule "lightning_framework"]
+	path = lightning_framework
+	url = https://github.com/leike0813/lightning_framework.git
