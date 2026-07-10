@@ -1,0 +1,103 @@
+BASE:
+- ''
+CONFIG_OUTPUT_PATH: configs/ts2vec
+DATA:
+  DATAMODULE:
+    batch_size: 8
+    global_maximum:
+    - 10
+    - 4000
+    - 20000
+    - 20
+    max_length: null
+    mode: ts2vec
+    num_workers: 30
+    preload: true
+    seed: 33
+    shuffle: true
+    test_volume: 120
+    val_volume: 40
+  DATA_PATH: boring_record_orig/dataset_info.json
+  TS2VEC_TEST:
+    LENGTH_RANGE:
+    - 1000
+    - 2000
+    MAX_VOLUME: 200
+MODEL:
+  DATA_DIM: 4
+  DIM: 256
+  TOKENIZER:
+    DEPTH: 10
+    FILE_PATHS:
+    - models/tokenizers/__init__.py
+    - models/tokenizers/ts2vec.py
+    - models/tokenizers/ts2vec_modules/__init__.py
+    - models/tokenizers/ts2vec_modules/conv_module.py
+    - models/tokenizers/ts2vec_modules/losses.py
+    - models/tokenizers/ts2vec_modules/ts_encoder.py
+    - models/tokenizers/ts2vec_modules/utils.py
+    - lightning_module/__init__.py
+    - lightning_module/build.py
+    - lightning_module/ts2vec_module.py
+    HIDDEN_DIM: 256
+    SPEC_NAME: D256_H256_L10
+    TYPE: TS2Vec
+TRAIN_TS2VEC:
+  BATCH_SIZE: 8
+  CHECKPOINT_SAVELAST: true
+  CHECKPOINT_TOPK: 1
+  CKPT_PATH: ''
+  EARLYSTOPPING_PATIENCE: 10
+  EXPERIMENT_NAME: TS2Vec
+  LOGGER:
+    MLFLOW:
+      artifact_location: mlflow
+      checkpoint_path_prefix: model/checkpoints
+      tracking_uri: http://192.168.13.111:5000
+  LOG_CHECKPOINT_ON_EXCEPTION:
+  - KeyboardInterrupt
+  LOG_LEARNINGRATE: true
+  LOG_LOSS: true
+  LR_SCHEDULER:
+    FREQUENCY: 1
+    INTERVAL: epoch
+    MONITOR: valid/epoch/loss
+    MONITOR_MODE: min
+    NAME: ReduceLROnPlateauWithWarmup
+    REDUCEONPLATEAU:
+      cooldown: 0
+      eps: 1.0e-08
+      min_lr: 5.0e-06
+      patience: 5
+      reduce_factor: 0.2
+      threshold: 0.0001
+      threshold_mode: rel
+    WARMUP:
+      END_FACTOR: 1.0
+      START_FACTOR: 0.3333333333333333
+      WARMUP_EPOCHS: 5
+  MAX_TRAIN_LENGTH: 5000
+  MONITOR: valid/epoch/loss
+  MONITOR_MODE: min
+  OPTIMIZER:
+    ADAMW:
+      betas:
+      - 0.9
+      - 0.999
+      eps: 1.0e-08
+    BASE_LR: 0.0001
+    NAME: AdamW
+    WEIGHT_DECAY: 0.01
+  TAG: ''
+  TEMPORAL_UNIT: 0
+  TRAINER:
+    devices: 1
+    max_epochs: 200
+    min_epochs: 30
+    overfit_batches: 0
+    precision: 16-mixed
+    strategy: auto
+  TRAINER_ROOT_DIR: train
+  USE_BATCHSIZE_FINDER: false
+  USE_CUSTOM_CHECKPOINTING: true
+  USE_EARLYSTOPPING: true

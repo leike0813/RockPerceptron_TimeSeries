@@ -1,0 +1,43 @@
+BASE:
+- './environment._local.yaml'
+- './loss_func/Perceptron.yaml'
+- './scheduler/ReduceLROnPlateauWithWarmup.yaml'
+- './optimizer/AdamW.yaml'
+CONFIG_OUTPUT_PATH: configs
+FULL_DUMP: false
+MODEL:
+  DIM: 1024
+  PERCEPTRON:
+    ARCH: MLP
+    DROPOUT_RATIO: 0.1
+    NUM_LAYERS: 2
+    MLP:
+      INPUT_DIM: 46
+      ACTIVATION: relu
+  SPEC_NAME: D1024_L2
+  TYPE: RockPerceptron
+TRAIN:
+  EXPERIMENT_NAME: RockPerceptron_TimeSeries
+  BATCH_SIZE: 10
+  USE_BATCHSIZE_FINDER: false
+  OPTIMIZER:
+    BASE_LR: 0.0001
+  TRAINER:
+    accelerator: gpu
+    max_epochs: 300
+    min_epochs: 100
+    overfit_batches: 0
+    precision: 16-mixed
+    strategy: auto
+  USE_CUSTOM_CHECKPOINTING: True
+  USE_EARLYSTOPPING: True
+  EARLYSTOPPING_PATIENCE: 20
+  CHECKPOINT_SAVELAST: True
+  CHECKPOINT_TOPK: 1
+DATA:
+  DATAMODULE:
+    batch_size: 10
+    num_workers: 30
+    test_volume: 50
+    val_volume: 20
+  DATA_PATH: boring_record_annotated/dataset_info_handmade.json

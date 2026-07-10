@@ -1,0 +1,14 @@
+BASE:
+- ''
+DATA:
+  DATAMODULE:
+    batch_size: 4
+    num_workers: 30
+    test_volume: 50
+    val_volume: 20
+    global_maximum: 1.0
+  DATA_PATH: boring_record_annotated/feature_dataset_info_D128.json
+MODEL:
+  TOKENIZER:
+    TYPE: Identity
+  DATA_DIM: 128

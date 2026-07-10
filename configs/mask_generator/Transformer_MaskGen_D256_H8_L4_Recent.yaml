@@ -1,0 +1,124 @@
+BASE:
+- ''
+CONFIG_OUTPUT_PATH: configs/mask_generator
+DATA:
+  DATAMODULE:
+    batch_size: 1
+    global_maximum:
+    - 10
+    - 4000
+    - 20000
+    - 20
+    max_length: null
+    mode: mask_generator
+    num_workers: 0
+    preload: false
+    seed: 33
+    shuffle: true
+    test_volume: 50
+    val_volume: 20
+  DATA_PATH: boring_record_annotated/dataset_info.json
+MODEL:
+  DATA_DIM: 4
+  DIM: 256
+  MASK_GENERATOR:
+    CKPT_PATH: ''
+    FILE_PATHS:
+    - models/mask_generators/__init__.py
+    - models/mask_generators/build.py
+    - models/mask_generators/transformer_mask_generator.py
+    - models/mask_generators/statistical_mask_generator.py
+    - models/mask_generators/dummy_mask_generator.py
+    - models/auxiliary_modules/__init__.py
+    - models/auxiliary_modules/positional_encoding.py
+    - lightning_module/__init__.py
+    - lightning_module/build.py
+    - lightning_module/mask_generator_module.py
+    - models/tokenizers/__init__.py
+    - models/tokenizers/ts2vec.py
+    - models/tokenizers/ts2vec_modules/__init__.py
+    - models/tokenizers/ts2vec_modules/conv_module.py
+    - models/tokenizers/ts2vec_modules/losses.py
+    - models/tokenizers/ts2vec_modules/ts_encoder.py
+    - models/tokenizers/ts2vec_modules/utils.py
+    MLP_RATIO: 4.0
+    NUM_HEADS: 8
+    NUM_LAYERS: 4
+    POSITIONAL_ENCODING: Time2Vec
+    SPEC_NAME: D256_H8_L4
+    TYPE: Transformer
+  OUTPUT_CLASSES: &id001
+  - 5
+  - 8
+  - 5
+TRAIN:
+  BATCH_SIZE: 10
+  CHECKPOINT_SAVELAST: true
+  CHECKPOINT_TOPK: 1
+  CKPT_PATH: ''
+  EARLYSTOPPING_PATIENCE: 10
+  EXPERIMENT_NAME: RockPerceptron_TimeSeries
+  LOGGER:
+    CSVLOGGER:
+      flush_logs_every_n_steps: 100
+      name: lightning_logs
+      prefix: ''
+      save_dir: RockPerceptron_TimeSeries
+      version: null
+    MLFLOW:
+      artifact_location: mlflow
+      checkpoint_path_prefix: model/checkpoints
+      tracking_uri: http://192.168.13.111:5000
+  LOG_CHECKPOINT_ON_EXCEPTION:
+  - KeyboardInterrupt
+  LOG_LEARNINGRATE: true
+  LOG_LOSS: true
+  LOSS_FUNC:
+    GRADE:
+      FUNC_NAME: OrderedCrossEntropyLoss
+      NAME: Grade
+      OUTPUT_TYPE: logit
+      SIDE_OUTPUT_WEIGHTS: []
+      WEIGHT: 1.0
+    KV:
+      FUNC_NAME: OrderedCrossEntropyLoss
+      NAME: KV
+      OUTPUT_TYPE: logit
+      SIDE_OUTPUT_WEIGHTS: []
+      WEIGHT: 1.0
+    OUTPUT_CLASSES: *id001
+    UCS:
+      FUNC_NAME: OrderedCrossEntropyLoss
+      NAME: UCS
+      OUTPUT_TYPE: logit
+      SIDE_OUTPUT_WEIGHTS: []
+      WEIGHT: 1.0
+    WEIGHT:
+    - 1
+    - 1
+    - 1
+  LR_SCHEDULER:
+    FREQUENCY: 1
+    INTERVAL: epoch
+    MONITOR: valid/epoch/Kappa
+    MONITOR_MODE: max
+    NAME: ReduceLROnPlateauWithWarmup
+  MONITOR: valid/epoch/Kappa
+  MONITOR_MODE: max
+  OPTIMIZER:
+    BASE_LR: 1.0e-05
+    NAME: AdamW
+    WEIGHT_DECAY: 0.01
+  TAG: ''
+  TOKENIZER_CKPT_PATH: ''
+  TRAINER:
+    devices: 1
+    max_epochs: 50
+    min_epochs: 1
+    overfit_batches: 0
+    precision: 16-mixed
+    strategy: auto
+  TRAINER_ROOT_DIR: train
+  USE_BATCHSIZE_FINDER: false
+  USE_CUSTOM_CHECKPOINTING: true
+  USE_EARLYSTOPPING: false

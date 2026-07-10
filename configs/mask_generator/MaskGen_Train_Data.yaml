@@ -1,0 +1,9 @@
+BASE:
+- ''
+DATA:
+  DATAMODULE:
+    batch_size: 4
+    num_workers: 30
+    test_volume: 50
+    val_volume: 20
+  DATA_PATH: boring_record_annotated/dataset_info.json

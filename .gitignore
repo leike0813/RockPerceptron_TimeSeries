@@ -1,0 +1,7 @@
+*.pyc
+deprecated/
+reference_code/
+.idea/
+.vscode/
+__pycache__/
+docs/paper

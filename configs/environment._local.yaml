@@ -1,0 +1,7 @@
+BASE:
+- ''
+ENVIRONMENT:
+  PROJECT_PATH: D:\\python\\RockPerceptron_TimeSeries
+  DATA_BASE_PATH: S:\\datasets
+  RESULT_BASE_PATH: D:\\pythondata\\results\\RockPerceptron_TimeSeries
+  MLFLOW_BASE_PATH: ''

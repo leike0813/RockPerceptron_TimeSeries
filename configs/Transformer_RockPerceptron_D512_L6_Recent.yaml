@@ -1,0 +1,219 @@
+BASE:
+- ''
+CONFIG_OUTPUT_PATH: configs
+DATA:
+  DATAMODULE:
+    batch_size: 4
+    global_maximum: 1.0
+    mode: classifier
+    num_workers: 30
+    preload: true
+    seed: 33
+    shuffle: true
+    test_volume: 50
+    val_volume: 20
+  DATA_PATH: boring_record_annotated/feature_dataset_info_D512.json
+MODEL:
+  DATA_DIM: 512
+  DIM: 512
+  FILE_PATHS:
+  - models/__init__.py
+  - models/tokenizers/__init__.py
+  - models/tokenizers/ts2vec.py
+  - models/tokenizers/mlp_tokenizer.py
+  - models/tokenizers/ts2vec_modules/__init__.py
+  - models/tokenizers/ts2vec_modules/conv_module.py
+  - models/tokenizers/ts2vec_modules/losses.py
+  - models/tokenizers/ts2vec_modules/ts_encoder.py
+  - models/tokenizers/ts2vec_modules/utils.py
+  - models/mask_generators/__init__.py
+  - models/mask_generators/build.py
+  - models/mask_generators/transformer_mask_generator.py
+  - models/mask_generators/statistical_mask_generator.py
+  - models/mask_generators/dummy_mask_generator.py
+  - models/auxiliary_modules/__init__.py
+  - models/auxiliary_modules/positional_encoding.py
+  - models/perceptron_modules/__init__.py
+  - models/perceptron_modules/rock_perceptron.py
+  - models/perceptron_modules/bilstm.py
+  - models/perceptron_modules/tcn.py
+  - lightning_module/__init__.py
+  - lightning_module/build.py
+  - lightning_module/rock_perceptron_module.py
+  MASK_GENERATOR:
+    CKPT_PATH: ''
+    FILE_PATHS:
+    - models/mask_generators/__init__.py
+    - models/mask_generators/build.py
+    - models/mask_generators/transformer_mask_generator.py
+    - models/mask_generators/statistical_mask_generator.py
+    - models/mask_generators/dummy_mask_generator.py
+    - models/auxiliary_modules/__init__.py
+    - models/auxiliary_modules/positional_encoding.py
+    - lightning_module/__init__.py
+    - lightning_module/build.py
+    - lightning_module/mask_generator_module.py
+    - models/tokenizers/__init__.py
+    - models/tokenizers/ts2vec.py
+    - models/tokenizers/ts2vec_modules/__init__.py
+    - models/tokenizers/ts2vec_modules/conv_module.py
+    - models/tokenizers/ts2vec_modules/losses.py
+    - models/tokenizers/ts2vec_modules/ts_encoder.py
+    - models/tokenizers/ts2vec_modules/utils.py
+    MLP_RATIO: 4.0
+    NUM_HEADS: 8
+    NUM_LAYERS: 4
+    POSITIONAL_ENCODING: Time2Vec
+    SPEC_NAME: D256_H8_L4
+    STATISTICAL:
+      IQR_MULTIPLIER: 1.5
+    TYPE: Transformer
+  MODE: train
+  OUTPUT_CLASSES: &id001
+  - 5
+  - 8
+  - 5
+  PERCEPTRON:
+    ARCH: Transformer
+    DROPOUT_RATIO: 0.1
+    MLP_RATIO: 4.0
+    NUM_LAYERS: 6
+    TRANSFORMER:
+      NUM_HEADS: 8
+  POSITIONAL_ENCODING:
+    TYPE: Time2Vec
+  SPEC_NAME: D512_L6
+  TOKENIZER:
+    DEPTH: 10
+    FILE_PATHS:
+    - models/tokenizers/__init__.py
+    - models/tokenizers/ts2vec.py
+    - models/tokenizers/ts2vec_modules/__init__.py
+    - models/tokenizers/ts2vec_modules/conv_module.py
+    - models/tokenizers/ts2vec_modules/losses.py
+    - models/tokenizers/ts2vec_modules/ts_encoder.py
+    - models/tokenizers/ts2vec_modules/utils.py
+    - lightning_module/__init__.py
+    - lightning_module/build.py
+    - lightning_module/ts2vec_module.py
+    HIDDEN_DIM: 128
+    SPEC_NAME: D256_H64_L10
+    TYPE: Identity
+  TYPE: RockPerceptron
+TRAIN:
+  BATCH_SIZE: 4
+  CHECKPOINT_SAVELAST: true
+  CHECKPOINT_TOPK: 1
+  CKPT_PATH: ''
+  EARLYSTOPPING_PATIENCE: 20
+  EXPERIMENT_NAME: RockPerceptron_TimeSeries
+  LOGGER:
+    CSVLOGGER:
+      flush_logs_every_n_steps: 100
+      name: lightning_logs
+      prefix: ''
+      save_dir: RockPerceptron_TimeSeries
+      version: null
+    MLFLOW:
+      artifact_location: mlflow
+      checkpoint_path_prefix: model/checkpoints
+      tracking_uri: http://192.168.13.111:5000
+  LOG_CHECKPOINT_ON_EXCEPTION:
+  - KeyboardInterrupt
+  LOG_LEARNINGRATE: true
+  LOG_LOSS: true
+  LOSS_FUNC:
+    GRADE:
+      FUNC_NAME: OrderedCrossEntropyLoss
+      NAME: Grade
+      OCELOSS:
+        class_values:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        num_classes: 5
+      OUTPUT_TYPE: logit
+      SIDE_OUTPUT_WEIGHTS: []
+      WEIGHT: 1.0
+    KV:
+      FUNC_NAME: OrderedCrossEntropyLoss
+      NAME: KV
+      OCELOSS:
+        class_values:
+        - 0.175
+        - 0.4
+        - 0.5
+        - 0.6
+        - 0.825
+        num_classes: 5
+      OUTPUT_TYPE: logit
+      SIDE_OUTPUT_WEIGHTS: []
+      WEIGHT: 1.0
+    OUTPUT_CLASSES: *id001
+    UCS:
+      FUNC_NAME: OrderedCrossEntropyLoss
+      NAME: UCS
+      OCELOSS:
+        class_values:
+        - 25
+        - 57.5
+        - 70
+        - 80
+        - 90
+        - 100
+        - 112.5
+        - 150
+        num_classes: 8
+      OUTPUT_TYPE: logit
+      SIDE_OUTPUT_WEIGHTS: []
+      WEIGHT: 1.0
+    WEIGHT:
+    - 1
+    - 1
+    - 1
+  LR_SCHEDULER:
+    FREQUENCY: 1
+    INTERVAL: epoch
+    MONITOR: valid/epoch/loss
+    MONITOR_MODE: min
+    NAME: ReduceLROnPlateauWithWarmup
+    REDUCEONPLATEAU:
+      cooldown: 0
+      eps: 1.0e-08
+      min_lr: 5.0e-06
+      patience: 10
+      reduce_factor: 0.2
+      threshold: 0.0001
+      threshold_mode: rel
+    WARMUP:
+      END_FACTOR: 1.0
+      START_FACTOR: 0.2
+      WARMUP_EPOCHS: 20
+  MONITOR: valid/epoch/loss
+  MONITOR_MODE: min
+  OPTIMIZER:
+    ADAMW:
+      betas:
+      - 0.9
+      - 0.999
+      eps: 1.0e-08
+    BASE_LR: 5.0e-05
+    NAME: AdamW
+    WEIGHT_DECAY: 0.01
+  TAG: ''
+  TEST_CKPT_TYPE: best
+  TOKENIZER_CKPT_PATH: /mnt/Databases/mlflow/d6401f3a337f411d8f5460631e5fb024/artifacts/model/checkpoints/last/last.ckpt
+  TOKENIZER_CKPT_TYPE: last
+  TRAINER:
+    devices: 1
+    max_epochs: 300
+    min_epochs: 100
+    overfit_batches: 0
+    precision: 16-mixed
+    strategy: auto
+  TRAINER_ROOT_DIR: train
+  USE_BATCHSIZE_FINDER: false
+  USE_CUSTOM_CHECKPOINTING: true
+  USE_EARLYSTOPPING: true

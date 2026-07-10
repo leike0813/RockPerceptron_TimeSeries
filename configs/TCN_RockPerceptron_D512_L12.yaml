@@ -1,0 +1,52 @@
+BASE:
+- './environment._local.yaml'
+- './loss_func/Perceptron.yaml'
+- './scheduler/ReduceLROnPlateauWithWarmup.yaml'
+- './optimizer/AdamW.yaml'
+- './Train_Data.yaml'
+CONFIG_OUTPUT_PATH: configs
+FULL_DUMP: false
+MODEL:
+  DATA_DIM: 4
+  DIM: 512
+  MASK_GENERATOR:
+    MLP_RATIO: 4.0
+    NUM_HEADS: 8
+    NUM_LAYERS: 4
+    TYPE: Transformer
+  PERCEPTRON:
+    ARCH: TCN
+    DROPOUT_RATIO: 0.1
+    MLP_RATIO: 4.0
+    NUM_LAYERS: 12
+    TCN:
+      ACTIVATION: relu
+      KERNEL_SIZE: 3
+      USE_DSCONV: false
+  POSITIONAL_ENCODING:
+    TYPE: None
+  SPEC_NAME: D512_L12
+  TOKENIZER:
+    DEPTH: 10
+    HIDDEN_DIM: 128
+    TYPE: TS2Vec
+  TYPE: RockPerceptron
+TRAIN:
+  TOKENIZER_CKPT_PATH: /mnt/Databases/mlflow/d6401f3a337f411d8f5460631e5fb024/artifacts/model/checkpoints/last/last.ckpt
+  EXPERIMENT_NAME: RockPerceptron_TimeSeries
+  BATCH_SIZE: 3
+  USE_BATCHSIZE_FINDER: false
+  OPTIMIZER:
+    BASE_LR: 0.00005
+  TRAINER:
+    accelerator: gpu
+    max_epochs: 300
+    min_epochs: 100
+    overfit_batches: 0
+    precision: 16-mixed
+    strategy: auto
+  USE_CUSTOM_CHECKPOINTING: True
+  USE_EARLYSTOPPING: True
+  EARLYSTOPPING_PATIENCE: 20
+  CHECKPOINT_SAVELAST: True
+  CHECKPOINT_TOPK: 1
